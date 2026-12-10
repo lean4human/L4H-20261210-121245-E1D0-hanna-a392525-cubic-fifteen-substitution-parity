@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient of degree zero is fixed to zero. The first indexed coefficient occurs at degree one.",
+      "clause": "integer-series",
+      "conclusion": "For each admissible n the target tests the integer coefficient itself for oddness, with no coefficient-ring change.",
+      "definitions": "PowerSeries ℤ is the ordinary integer formal series ring. PowerSeries.coeff n A is the value called a(n).",
+      "dependencies": "Mathlib provides the formal series and coefficients. The pinned generating_unique identifies normalized witnesses.",
+      "hypotheses": "The expansion starts at degree one. The constant-coefficient premise enforces the missing degree-zero term.",
+      "nonvacuity": "The pinned generating_equation supplies a series witnessing all three premises of the target.",
+      "quantifiers": "The target ranges over every integer series A, representing the source’s single normalized series via uniqueness.",
+      "scope_and_credit": "Hanna’s OEIS entry gives the ordinary generating series. TrureTuring proves formal existence and uniqueness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition controls degree zero, which lies outside the index domain of the parity equivalence.",
+      "clause": "constant-term",
+      "conclusion": "The oddness conclusion applies at positive indices after the constant-term and other premises are assumed.",
+      "definitions": "Evaluating a formal series at zero returns its constant coefficient, expressed by PowerSeries.constantCoeff A.",
+      "dependencies": "Mathlib constantCoeff expresses the premise. It is the hf argument of the fixed generating_unique theorem.",
+      "hypotheses": "Equality to zero agrees with the NAME condition and the series expansion starting at n equal to one.",
+      "nonvacuity": "The first conjunct of the fixed generating_equation is constantCoeff generatingSeries = 0.",
+      "quantifiers": "The vanishing constant term applies to every candidate series A before choosing any index n.",
+      "scope_and_credit": "Hanna’s NAME specifies the zero constant term, and the frozen target retains it as an antecedent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the lowest allowed index n equal to one, the exponent witness k is zero.",
+      "clause": "linear-term",
+      "conclusion": "The coefficient at one is odd and the index one is the power of two with exponent zero.",
+      "definitions": "The constant term of the formal derivative of A is its linear coefficient, expressed by coeff 1 A.",
+      "dependencies": "Mathlib’s coefficient operation states the normalization directly. It is the hf1 input to generating_unique.",
+      "hypotheses": "The linear coefficient is the integer one, as required by the derivative condition in NAME.",
+      "nonvacuity": "The series from generating_equation has coefficient one at degree one by its second condition.",
+      "quantifiers": "For every candidate A the normalization is at the fixed degree one, independently of the later index n.",
+      "scope_and_credit": "Hanna gives the derivative normalization in NAME. The frozen assumptions explain it as the coefficient of x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both summands in the substitution argument contain a factor X, so its degree-zero coefficient vanishes.",
+      "clause": "cubic-equation",
+      "conclusion": "The orientation and each operand match FORMULA (1). The equation selects the series used in the parity conjecture.",
+      "definitions": "The Lean left side is the cube of A. The right side substitutes X cubed plus 15 times X times the cube of A into A.",
+      "dependencies": "Mathlib substitution expresses FORMULA (1). The fixed generating_unique consumes this equality as he.",
+      "hypotheses": "The cubic equation is the third antecedent and is imposed together with the two normalization conditions over the integers.",
+      "nonvacuity": "The fixed generating_equation satisfies this same cubic identity with A instantiated by generatingSeries.",
+      "quantifiers": "The equation holds for the whole series A before any particular coefficient index is selected.",
+      "scope_and_credit": "The cubic identity is stated directly in Hanna’s FORMULA (1), which supplies the defining equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero of both inner summands vanishes because of the factor X, including when A is generatingSeries.",
+      "clause": "formal-composition",
+      "conclusion": "PowerSeries.subst implements the composition in FORMULA (1) before any coefficient is extracted.",
+      "definitions": "The argument X cubed plus 15 times X times A cubed is divisible by X, so composition is defined degree by degree.",
+      "dependencies": "Mathlib PowerSeries.subst operates on the explicit zero-constant inner argument in the integer formal series ring.",
+      "hypotheses": "The inner constant term vanishes for every A by the factors of X, with no further restriction on admissible A.",
+      "nonvacuity": "The pinned generatingSeries satisfies the substitution equation and both normalizations, witnessing a legitimate composition.",
+      "quantifiers": "For every candidate A, the substitution argument uses that same series and the fixed indeterminate X.",
+      "scope_and_credit": "The frozen assumptions explain the composition already present in Hanna’s defining generating-series identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by the first index. One is included and corresponds to two raised to the zeroth power.",
+      "clause": "positive-domain",
+      "conclusion": "Each positive index satisfies the claimed full parity equivalence with no upper bound.",
+      "definitions": "The sequence index n is the exponent of x and the input to the coefficient operation PowerSeries.coeff.",
+      "dependencies": "The exact index and positive bound are passed as n and hn to the pinned hanna_conjecture.",
+      "hypotheses": "The first index is one from OFFSET and the FORMULA expansion. Lean retains it as the explicit condition 1 ≤ n.",
+      "nonvacuity": "The index domain contains one, and the fixed existence theorem provides a normalized series for every admissible index.",
+      "quantifiers": "Universal natural n with 1 ≤ n ranges over exactly the positive integer indices in both language versions.",
+      "scope_and_credit": "Hanna’s OFFSET and expansion supply the index convention used in the first COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the exponent witness is zero. The separate residue-five question requires its exponent to be positive.",
+      "clause": "parity-iff",
+      "conclusion": "Oddness implies a power-of-two index, and a power-of-two index implies oddness. Lean has both directions.",
+      "definitions": "Odd applies to the integer coefficient at n. Natural exponentiation in n = 2 ^ k permits k equal to zero.",
+      "dependencies": "Rewriting by generating_unique makes the coefficient definitionally a n. The pinned hanna_conjecture gives the exact equivalence.",
+      "hypotheses": "The equivalence uses the same normalized integer series on both sides and the lower bound 1 ≤ n.",
+      "nonvacuity": "The pinned normalized series exists and its coefficient at one is one, giving an instance with an odd coefficient and exponent zero.",
+      "quantifiers": "Every positive index is tested, and the right side uses an existential natural exponent k.",
+      "scope_and_credit": "Hanna posed the first COMMENTS conjecture. The pinned TrureTuring hanna_conjecture proves precisely this parity assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a702ab9cb61f5cb7e3ea1ca6cec69ae5be45e3f4d32b65ad3c1c3ce398da2d43",
+  "repository": "lean4human/L4H-20261210-121245-E1D0-hanna-a392525-cubic-fifteen-substitution-parity",
+  "reviewer_operation": "site-review-2cmCvzGnekh5gB31evUkTiARC1KDmH5w7TMJ7rJ8UrU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "NAME fixes the constant and linear coefficients, OFFSET and the FORMULA expansion set the lower index, and FORMULA (1) fixes the exact cubic identity used in the statement. Its inner series has zero constant term from the explicit factors of X. The first COMMENTS conjecture is captured by integer oddness and the two-way power-of-two condition at all positive indices, including one. The pinned existence and uniqueness results align the target’s universal conditional with the OEIS normalized series. The second COMMENTS conjecture and other illustrative identities have distinct scopes.",
+  "source_digest": "8fe65cb272b92ef4535656396d0d3a5f5ffda130a714b583ff6687d5da18e71f",
+  "target_id": "proposition"
+}
