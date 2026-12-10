@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121245-E1D0-hanna-a392525-cubic-fifteen-substitution-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the coefficients of the ordinary formal power series $A(x)=\\sum_{n\\ge 1}a(n)x^n$ in $\\mathbb Z[[x]]$ specified by $A(0)=0$, $A'(0)=1$, and the identity\n\n$$\nA(x)^3=A\\bigl(x^3+15xA(x)^3\\bigr).\n$$\n\nFor every integer $n\\ge 1$, $a(n)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$.",
+          "title": "Hanna’s parity conjecture for OEIS A392525",
+          "value": "This describes the complete parity pattern of the generating series. Its reduction modulo 2 has nonzero coefficients exactly at powers of two."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为普通形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 的系数。该级数属于 $\\mathbb Z[[x]]$，满足 $A(0)=0$、$A'(0)=1$ 及恒等式\n\n$$\nA(x)^3=A\\bigl(x^3+15xA(x)^3\\bigr).\n$$\n\n对每个整数 $n\\ge 1$，$a(n)$ 为奇数，当且仅当存在整数 $k\\ge 0$ 使 $n=2^k$。",
+          "title": "Hanna 关于 OEIS A392525 的奇偶性猜想",
+          "value": "这一猜想给出生成函数系数的完整奇偶规律。把系数模 2 化简后，非零项的次数恰好是 2 的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A392525, COMMENTS, first conjecture (the second paragraph). “Conjecture: a(n) is odd iff n = 2^k for k >= 0.” The defining data are in NAME, OFFSET, and FORMULA (1).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A392525. TrureTuring proves the full equivalence for positive indices in hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module proves existence and uniqueness of the normalized integer formal power series in generating_equation and generating_unique.",
+        "revision": "9d3acae75bd7c902457e08399108d70d1bc7245c",
+        "sha256": "8fe65cb272b92ef4535656396d0d3a5f5ffda130a714b583ff6687d5da18e71f"
+      },
+      "state": "preparing",
+      "target_digest": "1d4584c1d31c16957f541ae9ffd2475d9e9f7a3f0b174b8e2585975590cf540d"
+    }
+  }
 }
