@@ -24,6 +24,30 @@
           "value": "这一猜想给出生成函数系数的完整奇偶规律。把系数模 2 化简后，非零项的次数恰好是 2 的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero lies outside the source offset. Index one is covered with exponent zero and coefficient one.",
+        "correspondence": {
+          "conclusion": "Odd (PowerSeries.coeff n A) is equivalent in both directions to n = 2 ^ k for some natural number k.",
+          "correspondence": "The derivative at zero is the linear coefficient. The Lean lower bound on natural n gives the positive integers, and natural k gives the nonnegative exponent.",
+          "definitions": "A is the ordinary integer formal power series, a(n) denotes its coefficient, and formal substitution uses the explicit inner series whose constant term vanishes.",
+          "hypotheses": "The constant coefficient is zero, the linear coefficient is one, and the cubic substitution equation holds. The index n is positive.",
+          "reviewer": "site-review-2cmCvzGnekh5gB31evUkTiARC1KDmH5w7TMJ7rJ8UrU",
+          "scope": "The audited statement is Hanna’s first COMMENTS conjecture using FORMULA (1). The second COMMENTS conjecture asks for residue five modulo ten.",
+          "source_statement": "The first conjecture in COMMENTS, with the data in NAME, OFFSET and FORMULA (1), asks for odd a(n) exactly at powers of two for positive n."
+        },
+        "dependencies": "Target imports Mathlib for formal series and integer oddness. The pinned TrureTuring declarations supply the existence and uniqueness bridge and the positive parity proof.",
+        "domains": "A is in PowerSeries ℤ, the coefficients are integers, the indices are positive natural numbers and the exponent is a natural number.",
+        "evidence": {
+          "audit_sha256": "452b4b24c67edddffd3574aaa12a990d4b530b6302c32b2d1a9f61710d06ddbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a702ab9cb61f5cb7e3ea1ca6cec69ae5be45e3f4d32b65ad3c1c3ce398da2d43"
+        },
+        "nonvacuity": "The fixed generating_equation supplies a normalized integer formal series and generating_unique identifies every witness with that series.",
+        "preparer": "site-publication-9d3acae75bd7c902457e08399108d70d1bc7245c",
+        "reviewer": "site-review-2cmCvzGnekh5gB31evUkTiARC1KDmH5w7TMJ7rJ8UrU",
+        "source_sha256": "8fe65cb272b92ef4535656396d0d3a5f5ffda130a714b583ff6687d5da18e71f",
+        "target_digest": "1d4584c1d31c16957f541ae9ffd2475d9e9f7a3f0b174b8e2585975590cf540d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "9d3acae75bd7c902457e08399108d70d1bc7245c",
         "sha256": "8fe65cb272b92ef4535656396d0d3a5f5ffda130a714b583ff6687d5da18e71f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d4584c1d31c16957f541ae9ffd2475d9e9f7a3f0b174b8e2585975590cf540d"
     }
   }
